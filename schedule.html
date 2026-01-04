@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courier Schedule - Campus Postal</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/schedule.css">
+</head>
+
+<div id="booking-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        
+        <div class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-md animate-fade-up">
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                        <div class="sm:flex sm:items-start">
+                            <div class="mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 sm:mx-0 sm:h-10 sm:w-10">
+                                <i data-lucide="calendar-check" class="h-6 w-6 text-blue-600"></i>
+                            </div>
+                            <div class="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left w-full">
+                                <h3 class="text-lg font-bold leading-6 text-gray-900" id="modal-title">Confirm Booking?</h3>
+                                <div class="mt-2">
+                                    <p class="text-sm text-gray-500">
+                                        Are you sure you want to book this courier slot?
+                                    </p>
+                                    
+                                    <div class="mt-4 bg-gray-50 rounded-lg p-3 border border-gray-100 text-sm">
+                                        <div class="flex justify-between py-1 border-b border-gray-200">
+                                            <span class="text-gray-500">Date:</span>
+                                            <span class="font-bold text-gray-900" id="modal-date">...</span>
+                                        </div>
+                                        <div class="flex justify-between py-1 pt-2">
+                                            <span class="text-gray-500">Time:</span>
+                                            <span class="font-bold text-gray-900" id="modal-time">...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 gap-2">
+                        <button type="button" id="btn-confirm-booking" class="inline-flex w-full justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 sm:ml-3 sm:w-auto transition">
+                            Confirm Booking
+                        </button>
+                        <button type="button" onclick="closeModal()" class="mt-3 inline-flex w-full justify-center rounded-lg bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50 sm:mt-0 sm:w-auto transition">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/schedule.js"></script>
+</body>
+</html>
+
+<body class="bg-gray-50 flex flex-col min-h-screen font-inter text-gray-900">
+
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2 group">
+                        <div class="bg-blue-600 p-2 rounded-lg text-white group-hover:bg-blue-700 transition">
+                            <i data-lucide="package" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xl text-gray-900">CampusZip</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="track.html" class="text-gray-600 hover:text-blue-600 font-medium">Track</a>
+                    <a href="send.html" class="text-gray-600 hover:text-blue-600 font-medium">Services</a>
+                    <a href="schedule.html" class="text-blue-600 font-bold">Schedule</a>
+                    <a href="login.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            
+            <div class="mb-8 animate-fade-up">
+                <h1 class="text-3xl font-bold mb-4 text-gray-900">Courier Schedule</h1>
+                <p class="text-xl text-gray-600">View available delivery time slots and campus routes</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8 animate-fade-up delay-100">
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="calendar" class="h-5 w-5 text-blue-600"></i>
+                        <span class="text-sm font-medium">Select Date:</span>
+                    </div>
+                    <div class="flex-1 max-w-xs">
+                        <input type="date" id="date-picker" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="btn-today" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium shadow-sm">Today</button>
+                        <button id="btn-tmrw" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-sm font-medium">Tomorrow</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 animate-fade-up delay-200">
+                
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[400px]">
+                        <div class="p-6 border-b border-gray-200 bg-gray-50/50">
+                            <h2 class="text-xl font-bold text-gray-900">Available Time Slots</h2>
+                            <p id="slots-subtitle" class="text-sm text-gray-600 mt-1">Select a time slot for your delivery or pickup</p>
+                        </div>
+                        
+                        <div class="divide-y divide-gray-200" id="slots-container">
+                            <div class="p-12 text-center">
+                                <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-600 border-t-transparent"></div>
+                                <p class="mt-2 text-gray-500">Loading schedule...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 sticky top-24">
+                        <div class="p-6 border-b border-gray-200">
+                            <h3 class="font-bold text-lg text-gray-900">Route Information</h3>
+                        </div>
+                        
+                        <div class="p-6 space-y-8">
+                            
+                            <div class="relative pl-4 border-l-2 border-blue-200">
+                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-500 border-4 border-white shadow-sm"></div>
+                                <h4 class="font-bold text-gray-900 mb-2">Route A - North Campus</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center text-sm text-gray-600 gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-300"></span> Campus Mail Center
+                                    </li>
+                                    <li class="flex items-center text-sm text-gray-600 gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-300"></span> North Dormitory
+                                    </li>
+                                    <li class="flex items-center text-sm text-gray-600 gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-300"></span> Main Library
+                                    </li>
+                                </ul>
+                                <div class="mt-4 flex gap-4 text-xs text-gray-500 font-medium bg-gray-50 p-2 rounded-lg">
+                                    <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 90 mins</span>
+                                    <span class="flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> Every 3h</span>
+                                </div>
+                            </div>
+
+                            <div class="relative pl-4 border-l-2 border-green-200">
+                                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-green-500 border-4 border-white shadow-sm"></div>
+                                <h4 class="font-bold text-gray-900 mb-2">Route B - South Campus</h4>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center text-sm text-gray-600 gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-green-300"></span> South Dormitory
+                                    </li>
+                                    <li class="flex items-center text-sm text-gray-600 gap-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-green-300"></span> Engineering Block
+                                    </li>
+                                </ul>
+                                <div class="mt-4 flex gap-4 text-xs text-gray-500 font-medium bg-gray-50 p-2 rounded-lg">
+                                    <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 90 mins</span>
+                                    <span class="flex items-center gap-1"><i data-lucide="repeat" class="w-3 h-3"></i> Every 3h</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="m-6 mt-0 bg-amber-50 rounded-lg p-4 border border-amber-100">
+                            <h4 class="mb-1 text-sm font-bold text-amber-900 flex items-center gap-2">
+                                <i data-lucide="alert-circle" class="w-4 h-4"></i> Important Notice
+                            </h4>
+                            <p class="text-xs text-amber-800 leading-relaxed">
+                                Schedule subject to change based on weather. Please arrive 5 minutes early.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2026 Campus Postal Services. Assignment Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/schedule.js"></script>
+
+    <link rel="stylesheet" href="css/widget.css">
+    <script src="js/widget.js"></script>
+
+</body>
+</html>
+
+<div id="success-modal" class="fixed inset-0 z-[101] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        
+        <div class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="fixed inset-0 z-10 w-screen overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-sm animate-fade-up">
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                        <div class="sm:flex sm:items-start justify-center">
+                            <div class="mt-3 text-center sm:mt-0 sm:text-center w-full">
+                                
+                                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 mb-4 animate-bounce">
+                                    <i data-lucide="check" class="h-8 w-8 text-green-600"></i>
+                                </div>
+
+                                <h3 class="text-xl font-bold leading-6 text-gray-900" id="modal-title">Booking Confirmed!</h3>
+                                <div class="mt-2">
+                                    <p class="text-sm text-gray-500">
+                                        Your courier slot has been successfully reserved.
+                                    </p>
+                                    <p class="text-sm text-gray-500 mt-1">
+                                        Please be at the location on time.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 px-4 py-3 sm:px-6">
+                        <button type="button" onclick="closeSuccessModal()" class="inline-flex w-full justify-center rounded-lg bg-green-600 px-3 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-green-500 transition">
+                            Okay, Got it!
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

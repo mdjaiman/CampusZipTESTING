@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Parcel - Campus Postal</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/track.css">
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen font-inter text-gray-900">
+
+    <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2 group">
+                        <div class="bg-blue-600 p-2 rounded-lg text-white group-hover:bg-blue-700 transition">
+                            <i data-lucide="package" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xl text-gray-900">CampusZip</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="track.html" class="text-blue-600 font-bold">Track</a>
+                    <a href="send.html" class="text-gray-600 hover:text-blue-600 font-medium">Services</a>
+                    <a href="schedule.html" class="text-gray-600 hover:text-blue-600 font-medium">Schedule</a>
+                    <a href="login.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            
+            <div class="text-center mb-12 animate-fade-up">
+                <h1 class="text-3xl font-bold mb-4 text-gray-900">Track Your Parcel</h1>
+                <p class="text-xl text-gray-600">Enter your tracking number to see real-time delivery status</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-8 animate-fade-up delay-100">
+                <form id="track-form" class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1 relative">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400"></i>
+                        <input 
+                            id="tracking-input" 
+                            type="text" 
+                            placeholder="Enter tracking number (e.g., PKG-2024-001)" 
+                            class="w-full pl-12 pr-4 py-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                        >
+                    </div>
+                    <button type="submit" class="px-8 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors whitespace-nowrap shadow-lg shadow-blue-500/30">
+                        Track Parcel
+                    </button>
+                </form>
+
+                <div class="mt-6 flex flex-wrap gap-2 items-center">
+                    <span class="text-sm text-gray-600">Try:</span>
+                    <button class="suggestion-pill text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">PKG-2026-001</button>
+                    <button class="suggestion-pill text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">PKG-2026-002</button>
+                    <button class="suggestion-pill text-sm px-3 py-1 bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors">PKG-2026-003</button>
+                </div>
+            </div>
+
+            <div id="loading-spinner" class="hidden text-center py-12">
+                <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-600 border-t-transparent"></div>
+                <p class="mt-2 text-gray-500">Searching...</p>
+            </div>
+
+            <div id="results-section" class="hidden bg-white rounded-xl shadow-sm border border-gray-200 p-8 animate-fade-up">
+                
+                <div class="mb-8 pb-8 border-b border-gray-200">
+                    <div class="flex items-center justify-between flex-wrap gap-4">
+                        <div>
+                            <h2 class="text-xl font-bold mb-2">Package Details</h2>
+                            <p class="text-gray-600">Tracking #: <span id="display-tracking-id" class="font-mono font-medium text-gray-900">PKG-2026-001</span></p>
+                        </div>
+                        <div class="px-4 py-2 bg-green-50 text-green-700 font-bold rounded-lg border border-green-100 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                            Ready for Pickup
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-8 relative">
+                    
+                    <div class="relative pl-8 sm:pl-0">
+                         <div class="absolute left-6 top-14 w-0.5 h-16 bg-blue-500 hidden sm:block" style="left: 23px;"></div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 z-10">
+                                <i data-lucide="package" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900">Received</h4>
+                                <p class="text-sm text-gray-600 mb-1">Package received at campus mail center</p>
+                                <div class="text-xs text-gray-500 flex gap-2">
+                                    <span>Jan 2, 2026 - 9:00 AM</span> • <span>Campus Mail Center</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8 sm:pl-0">
+                        <div class="absolute left-6 top-14 w-0.5 h-16 bg-blue-500 hidden sm:block" style="left: 23px;"></div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center flex-shrink-0 z-10">
+                                <i data-lucide="truck" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900">In Transit</h4>
+                                <p class="text-sm text-gray-600 mb-1">Package is being transported to your location</p>
+                                <div class="text-xs text-gray-500 flex gap-2">
+                                    <span>Jan 3, 2026 - 10:30 AM</span> • <span>Campus Courier Route 3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8 sm:pl-0">
+                         <div class="absolute left-6 top-14 w-0.5 h-16 bg-gray-200 hidden sm:block" style="left: 23px;"></div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-600 ring-4 ring-blue-100 flex items-center justify-center flex-shrink-0 z-10">
+                                
+                                <i data-lucide="map-pin" class="h-6 w-6 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-blue-600">Ready for Pickup</h4>
+                                <p class="text-sm text-gray-600 mb-1">Package is ready for pickup at the designated location</p>
+                                <div class="text-xs text-gray-500 flex gap-2">
+                                    <span>Jan 4, 2026 - 2:15 PM</span> • <span>North Dormitory Mail Room</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-8 sm:pl-0">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0 z-10">
+                                <i data-lucide="check-circle" class="h-6 w-6 text-gray-400"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-500">Delivered</h4>
+                                <p class="text-sm text-gray-500 mb-1">Package successfully delivered</p>
+                                <div class="text-xs text-gray-400">
+                                    Pending Pickup
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-gray-200">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold mb-3">Pickup Information</h4>
+                            <div class="space-y-2 text-sm text-gray-600">
+                                <p><strong class="text-gray-900">Location:</strong> North Dormitory Mail Room</p>
+                                <p><strong class="text-gray-900">Hours:</strong> Mon-Fri: 9:00 AM - 6:00 PM</p>
+                                <p><strong class="text-gray-900">Contact:</strong> (03) 123-4567</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-3">Package Information</h4>
+                            <div class="space-y-2 text-sm text-gray-600">
+                                <p><strong class="text-gray-900">Type:</strong> Standard Package</p>
+                                <p><strong class="text-gray-900">Weight:</strong> 2.5 kg</p>
+                                <p><strong class="text-gray-900">Sender:</strong> Shopee Xpress</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="help-section" class="mt-8 bg-blue-50 rounded-xl p-8 text-center animate-fade-up delay-200">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="help-circle" class="h-6 w-6 text-blue-600"></i>
+                </div>
+                <h3 class="text-lg font-bold mb-2">Need Help?</h3>
+                <p class="text-gray-600 mb-6 max-w-md mx-auto">
+                    If you're having trouble finding your tracking number, check your email notification or contact our support team.
+                </p>
+                <a href="#" class="inline-block px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                    Contact Support
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2026 Campus Postal Services. Assignment Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/track.js"></script>
+
+    <link rel="stylesheet" href="css/widget.css">
+    <script src="js/widget.js"></script>
+
+</body>
+</html>

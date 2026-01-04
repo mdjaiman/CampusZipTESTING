@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Parcel - Campus Postal</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/send.css">
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen font-inter text-gray-900">
+
+<nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-2 group">
+                        <div class="bg-blue-600 p-2 rounded-lg text-white group-hover:bg-blue-700 transition">
+                            <i data-lucide="package" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xl text-gray-900">CampusZip</span>
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="track.html" class="text-gray-600 hover:text-blue-600 font-medium transition">Track</a>
+                    
+                    <a href="send.html" class="text-blue-600 font-bold hover:text-blue-800 transition cursor-pointer">Services</a>
+                    
+                    <a href="schedule.html" class="text-gray-600 hover:text-blue-600 font-medium transition">Schedule</a>
+                    
+                    <a href="login.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium transition shadow-lg shadow-blue-500/30">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            
+            <div class="mb-8 animate-fade-up">
+                <h1 class="text-3xl font-bold mb-4 text-gray-900">Send Parcel / Request Courier</h1>
+                <p class="text-xl text-gray-600">Fill out the form below to request campus courier service</p>
+            </div>
+
+            <div id="login-warning" class="hidden bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i data-lucide="alert-triangle" class="h-5 w-5 text-yellow-400"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-yellow-700">
+                            You are not logged in. Please <a href="login.html" class="font-medium underline text-yellow-700 hover:text-yellow-600">Login</a> to auto-fill your details.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 animate-fade-up delay-100">
+                <form id="send-form" class="space-y-8">
+                    
+                    <div>
+                        <div class="flex items-center space-x-2 mb-6 border-b border-gray-100 pb-2">
+                            <i data-lucide="user" class="h-5 w-5 text-blue-600"></i>
+                            <h3 class="text-lg font-bold text-gray-800">Sender Details</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Full Name</label>
+                                <input type="text" id="sender-name" placeholder="John Doe" class="input-field" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Email Address</label>
+                                <input type="email" id="sender-email" placeholder="john@university.edu" class="input-field" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Phone Number</label>
+                                <input type="tel" id="sender-phone" placeholder="(012) 345-6789" class="input-field" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Current Location</label>
+                                <select id="sender-location" class="input-field" required>
+                                    <option value="">Select location</option>
+                                    <option value="North Dormitory">North Dormitory</option>
+                                    <option value="South Dormitory">South Dormitory</option>
+                                    <option value="Main Library">Main Library</option>
+                                    <option value="Student Center">Student Center</option>
+                                    <option value="Engineering Faculty">Engineering Faculty</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center space-x-2 mb-6 border-b border-gray-100 pb-2">
+                            <i data-lucide="map-pin" class="h-5 w-5 text-blue-600"></i>
+                            <h3 class="text-lg font-bold text-gray-800">Receiver Details</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Full Name</label>
+                                <input type="text" placeholder="Jane Smith" class="input-field" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Phone Number</label>
+                                <input type="tel" placeholder="(011) 987-6543" class="input-field" required>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Delivery Location</label>
+                                <select class="input-field" required>
+                                    <option value="">Select delivery location</option>
+                                    <option value="North Dormitory">North Dormitory</option>
+                                    <option value="South Dormitory">South Dormitory</option>
+                                    <option value="Main Library">Main Library</option>
+                                    <option value="Student Center">Student Center</option>
+                                    <option value="Engineering Faculty">Engineering Faculty</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center space-x-2 mb-6 border-b border-gray-100 pb-2">
+                            <i data-lucide="package" class="h-5 w-5 text-blue-600"></i>
+                            <h3 class="text-lg font-bold text-gray-800">Parcel Details</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Parcel Size</label>
+                                <select class="input-field" required>
+                                    <option value="">Select size</option>
+                                    <option value="Small">Small (Envelope)</option>
+                                    <option value="Medium">Medium (Shoebox)</option>
+                                    <option value="Large">Large (Box)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Estimated Weight</label>
+                                <select class="input-field" required>
+                                    <option value="">Select weight</option>
+                                    <option value="Light">Light (< 1kg)</option>
+                                    <option value="Medium">Medium (1-5kg)</option>
+                                    <option value="Heavy">Heavy (> 5kg)</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium mb-2 text-gray-700">Description</label>
+                                <textarea rows="3" placeholder="Brief description (e.g., Textbooks, Clothes)..." class="input-field resize-none"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                        <button type="button" onclick="window.history.back()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-bold shadow-lg shadow-blue-500/30">
+                            Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mt-8 bg-blue-50 rounded-xl p-6 border border-blue-100 animate-fade-up delay-200">
+                <h4 class="mb-2 font-bold text-blue-900 flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4"></i> Important Information
+                </h4>
+                <ul class="space-y-2 text-sm text-blue-800">
+                    <li>• Courier service is available Monday-Friday, 9:00 AM - 6:00 PM.</li>
+                    <li>• Please ensure sender and receiver details are accurate.</li>
+                    <li>• You will receive a <strong>Tracking ID</strong> immediately after submission.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <div id="success-modal" class="fixed inset-0 z-[100] hidden">
+        <div class="fixed inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity"></div>
+        
+        <div class="fixed inset-0 z-10 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center animate-fade-up transform transition-all">
+                
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                    <i data-lucide="check" class="h-8 w-8 text-green-600"></i>
+                </div>
+                
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Request Submitted!</h3>
+                <p class="text-gray-500 mb-4 text-sm">
+                    Your courier request has been received. A runner will be assigned shortly.
+                </p>
+                
+                <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 mb-6">
+                    <p class="text-xs text-gray-500 uppercase">Tracking ID</p>
+                    <p class="text-lg font-mono font-bold text-blue-600" id="new-tracking-id">REQ-2026-X</p>
+                </div>
+                
+                <button onclick="closeModal()" class="w-full py-3 bg-green-600 text-white rounded-xl font-bold hover:bg-green-700 transition shadow-lg shadow-green-500/30">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2026 Campus Postal Services. Assignment Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/send.js"></script>
+
+    <link rel="stylesheet" href="css/widget.css">
+    <script src="js/widget.js"></script>
+
+</body>
+</html>
